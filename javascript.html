@@ -10,28 +10,25 @@
     var Tov
     var Tcap
 
-    // calcule des taxe
-    var Restourne
-    var TaxeSpecial
-    var TaxePrincipale
-    var Cas
-
     // valeur
     bov = 5;
     ov = 7;
     cap = 1;
 
-    Tbov = (bov * 40)
-    Tov = (ov * 7)
-    Tcap = (cap * 6)
+    Tbov = (bov * 40);
+    Tov = (ov * 7);
+    Tcap = (cap * 6);
 
-    
+    Pov = (ov * 5);
+    Pcap = (cap * 5);
 
-    
+    const Restourne = (Tbov + Tov + Tcap)*0.03;
+    const TaxeSpecial = (Tbov + Tov + Tcap)*0.97;
+    const TaxePrincipale = (Tbov + Pov + Pcap);
+    const Cas = (TaxePrincipale / 2);
 
-  
+    const totale = (Restourne + TaxeSpecial + TaxePrincipale + Cas);
 
 
-
-    console.log(bov , ov, cap)
+    console.log("Restourne = " ,Restourne, " | TaxeSpecial = ", TaxeSpecial, " | TaxePrincipale = ", TaxePrincipale, " | Cas - Surtaxe = ", Cas, " | Totale = ", totale)
 </script>
