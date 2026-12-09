@@ -1,34 +1,167 @@
-<script>
-    console.log("module 10")
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur des Taxes sur le Bétail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-900 font-['Inter',sans-serif] antialiased min-h-screen flex flex-col">
 
-    // Type
-    var bov = Number
-    var ov = Number
-    var cap = Number
+    <!-- En-tête officiel simple -->
+    <header class="bg-[#0f2c59] text-white border-b-4 border-amber-500">
+        <div class="max-w-3xl mx-auto px-4 py-5 flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+            </svg>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+                Calculateur des Taxes sur le Bétail
+            </h1>
+        </div>
+    </header>
 
-    var Tbov
-    var Tov
-    var Tcap
+    <!-- Contenu principal -->
+    <main class="max-w-3xl w-full mx-auto px-4 py-8 space-y-6">
 
-    // valeur
-    bov = 5;
-    ov = 7;
-    cap = 1;
+        <!-- Formulaire de saisie -->
+        <section class="bg-white rounded-lg border border-slate-300 shadow-xs p-6">
+            <form id="taxForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="bovInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Bovins (Bov)
+                        </label>
+                        <input 
+                            type="number" 
+                            id="bovInput" 
+                            min="0" 
+                            step="1" 
+                            placeholder="0"
+                            class="w-full rounded-md border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#0f2c59] focus:ring-2 focus:ring-[#0f2c59]/20 outline-none"
+                        >
+                    </div>
 
-    Tbov = (bov * 40);
-    Tov = (ov * 7);
-    Tcap = (cap * 6);
+                    <div>
+                        <label for="ovInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Ovins (Ov)
+                        </label>
+                        <input 
+                            type="number" 
+                            id="ovInput" 
+                            min="0" 
+                            step="1" 
+                            placeholder="0"
+                            class="w-full rounded-md border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#0f2c59] focus:ring-2 focus:ring-[#0f2c59]/20 outline-none"
+                        >
+                    </div>
 
-    Pov = (ov * 5);
-    Pcap = (cap * 5);
+                    <div>
+                        <label for="capInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Caprins (Cap)
+                        </label>
+                        <input 
+                            type="number" 
+                            id="capInput" 
+                            min="0" 
+                            step="1" 
+                            placeholder="0"
+                            class="w-full rounded-md border border-slate-300 px-3 py-2 text-slate-900 focus:border-[#0f2c59] focus:ring-2 focus:ring-[#0f2c59]/20 outline-none"
+                        >
+                    </div>
+                </div>
 
-    const Restourne = (Tbov + Tov + Tcap)*0.03;
-    const TaxeSpecial = (Tbov + Tov + Tcap)*0.97;
-    const TaxePrincipale = (Tbov + Pov + Pcap);
-    const Cas = (TaxePrincipale / 2);
+                <div class="pt-2">
+                    <button 
+                        type="submit" 
+                        class="w-full sm:w-auto bg-[#0f2c59] hover:bg-blue-950 text-white font-semibold py-2.5 px-6 rounded-md transition cursor-pointer"
+                    >
+                        Calculer
+                    </button>
+                </div>
+            </form>
+        </section>
 
-    const totale = (Restourne + TaxeSpecial + TaxePrincipale + Cas);
+        <!-- Tableau des résultats -->
+        <section class="bg-white rounded-lg border border-slate-300 shadow-xs overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-100 border-b border-slate-300 text-xs font-bold uppercase tracking-wider text-slate-700">
+                        <th class="py-3 px-6">Rubrique</th>
+                        <th class="py-3 px-6 text-right">Montant</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm">
+                    <tr>
+                        <td class="py-3.5 px-6 font-medium text-slate-800">Restourne</td>
+                        <td class="py-3.5 px-6 text-right font-mono font-semibold text-slate-900" id="valRestourne">0.00</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-medium text-slate-800">Taxe Spéciale</td>
+                        <td class="py-3.5 px-6 text-right font-mono font-semibold text-slate-900" id="valTaxeSpecial">0.00</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-medium text-slate-800">Taxe Principale</td>
+                        <td class="py-3.5 px-6 text-right font-mono font-semibold text-slate-900" id="valTaxePrincipale">0.00</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-medium text-slate-800">Cas - Surtaxe</td>
+                        <td class="py-3.5 px-6 text-right font-mono font-semibold text-slate-900" id="valCas">0.00</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="bg-[#0f2c59] text-white">
+                        <td class="py-3.5 px-6 font-bold">Total</td>
+                        <td class="py-3.5 px-6 text-right font-mono font-bold text-base text-amber-300" id="valTotale">0.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
 
+    </main>
 
-    console.log("Restourne = " ,Restourne.toFixed(2), " | TaxeSpecial = ", TaxeSpecial.toFixed(2), " | TaxePrincipale = ", TaxePrincipale.toFixed(2), " | Cas - Surtaxe = ", Cas.toFixed(2), " | Totale = ", totale)
-</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('taxForm');
+            const bovInput = document.getElementById('bovInput');
+            const ovInput = document.getElementById('ovInput');
+            const capInput = document.getElementById('capInput');
+
+            const valRestourne = document.getElementById('valRestourne');
+            const valTaxeSpecial = document.getElementById('valTaxeSpecial');
+            const valTaxePrincipale = document.getElementById('valTaxePrincipale');
+            const valCas = document.getElementById('valCas');
+            const valTotale = document.getElementById('valTotale');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const bov = Math.max(0, parseFloat(bovInput.value) || 0);
+                const ov = Math.max(0, parseFloat(ovInput.value) || 0);
+                const cap = Math.max(0, parseFloat(capInput.value) || 0);
+
+                const Tbov = bov * 40;
+                const Tov = ov * 7;
+                const Tcap = cap * 6;
+
+                const Pov = ov * 5;
+                const Pcap = cap * 5;
+
+                const Restourne = (Tbov + Tov + Tcap) * 0.03;
+                const TaxeSpecial = (Tbov + Tov + Tcap) * 0.97;
+                const TaxePrincipale = Tbov + Pov + Pcap;
+                const Cas = TaxePrincipale / 2;
+                const totale = Restourne + TaxeSpecial + TaxePrincipale + Cas;
+
+                valRestourne.textContent = Restourne.toFixed(2);
+                valTaxeSpecial.textContent = TaxeSpecial.toFixed(2);
+                valTaxePrincipale.textContent = TaxePrincipale.toFixed(2);
+                valCas.textContent = Cas.toFixed(2);
+                valTotale.textContent = totale.toFixed(2);
+            });
+        });
+    </script>
+</body>
+</html>
